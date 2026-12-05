@@ -52,7 +52,8 @@ async function buildBlogRSS() {
           const raw = await fs.readFile(i, 'utf-8')
           const { data, content } = matter(raw)
 
-          if (data.lang !== 'en')
+          // Drafts stay out of the feeds, like they stay out of the post list.
+          if (data.lang !== 'en' || data.draft)
             return
 
           const html = markdown.render(content)
