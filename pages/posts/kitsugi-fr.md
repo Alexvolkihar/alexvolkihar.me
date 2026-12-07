@@ -26,9 +26,13 @@ En mode carte, on choisit soi-même la note (oublié, hésité, parfait). Dans l
 
 Le vocabulaire se range en 145 listes, du N5 au N1 : par thème, par niveau estimé, tirées de jeux vidéo, et huit listes de phrases de toutes sortes (avis, politesse formelle au travail, proverbes, expressions idiomatiques, langage familier, excuses et refus, téléphone et messages, style écrit soutenu).
 
+![Les listes de vocabulaire : la progression par niveau de N5 à N1, les filtres et les thèmes](/images/kitsugi-vocabulaire.png)
+
 Les mots se révisent de quatre façons : carte à retourner, choix du sens, saisie de la lecture, et écoute. En écoute, le mot est prononcé sans être écrit. La saisie accepte toutes les lectures valides : 日本 se lit にほん ou にっぽん.
 
 Une règle m'a servi partout : le serveur n'envoie la réponse qu'après la question. En mode choix ou saisie, ni la lecture ni le sens ne sont dans la réponse HTTP, et la correction se fait côté serveur.
+
+![Une carte de révision du vocabulaire : un mot à traduire, quatre choix](/images/kitsugi-revision-mots.png)
 
 ## Les kanjis
 
@@ -38,7 +42,11 @@ Chaque fiche donne le sens en français et en anglais, les lectures, l'ordre des
 
 La base contient 13 108 kanjis. Les 2 230 kanjis classés JLPT ont chacun une histoire, en plus des 214 clés. On peut aussi les tracer de mémoire, à partir du sens et de la lecture : chaque trait est corrigé pour son ordre, son sens et sa forme.
 
-## Grammaire et lecture
+La page « Tracer de mémoire » entraîne aussi les kana et les 214 clés. On choisit l'aide dont on bénéficie : aucune, quelques traits, un contour pâle, ou un tracé guidé trait par trait. Un quadrillage léger ou complet est disponible, et chaque trait est corrigé pour son ordre, son sens et sa forme.
+
+![Tracer de mémoire : le sens et les lectures sont donnés, la zone de tracé reste vide](/images/kitsugi-tracer.png)
+
+## Grammaire
 
 La section Grammaire compte 257 leçons en 49 chapitres. Le premier bloc est le guide de Tae Kim, 27 leçons que j'ai seulement remises en forme. Autour, douze cours rédigés pour l'application, découpés en chapitres qui vont de l'idée aux pièges :
 
@@ -52,13 +60,49 @@ La section Grammaire compte 257 leçons en 49 chapitres. Le premier bloc est le 
 
 Chaque leçon a la même forme : une explication courte, des points à retenir, des exemples annotés avec furigana sur chaque kanji, et de petites vérifications placées dans le texte. On peut mettre une leçon en favori et y joindre des notes. Les exercices (plusieurs milliers, de tous types : choix, trou à remplir, réponse tapée en japonais) sont rattachés à une leçon, ce qui permet de la pratiquer seule.
 
+![Une des leçons rédigées : explication, points clés et exemples annotés](/images/kitsugi-lecon.png)
+
 La grammaire utilise la même révision espacée que le reste. Quand une séance d'exercices tire au moins trois exercices d'une même leçon, son score programme la leçon : 80 % ou plus compte comme une réponse parfaite, 60 % comme une hésitation, moins comme un échec. Une leçon terminée depuis un jour et jamais révisée remonte aussi. La liste « à réviser » contient alors des leçons, pas seulement des mots. Les cours et les parties de chaque leçon se replient, et l'application retient ce qu'on a fermé. Une page réunit toutes les notes et toutes les leçons en favori, avec recherche, modification et suppression.
+
+Un objectif quotidien suit le nombre de leçons qu'on veut terminer chaque jour, avec une série et le temps passé. Un panneau « à réviser » liste les leçons dues. Sur la page d'une leçon, on peut la mettre en favori et y écrire des notes.
+
+![La page Notes et favoris : toutes les notes avec leur leçon, modifiables et consultables par recherche](/images/kitsugi-notes.png)
+
+## Entraînement et frappe
+
+Une séance d'entraînement mixte tire dans une même séance des exercices de kanji, de kana et à trous, et se termine par un score. Le même moteur fait tourner les exercices rattachés à une leçon de grammaire ou à une leçon de Genki.
+
+Le jeu de frappe a deux modes, les mots et les phrases. On tape la lecture, en rōmaji ou au clavier japonais, et l'application la convertit en kana au fil de la frappe. Un indice montre la prochaine touche, qu'on peut désactiver. On choisit l'origine des mots : d'abord ses propres mots en révision, ou les listes d'un niveau, de N5 à N1. La vitesse se mesure en frappes justes par minute, d'après les seuls intervalles entre touches, et le serveur refuse tout ce qui dépasse 900 par minute. Une séance rapporte des points et un record personnel, mais aucune révision : taper un mot affiché n'est pas s'en souvenir.
+
+![Le jeu de frappe au niveau N2 : le mot, sa lecture en kana et la prochaine touche à presser](/images/kitsugi-frappe.png)
+
+## Lecture
 
 La section Lecture propose 67 textes courts, du N5 au N1 : récits, sketchs, messages, articles et deux recueils de haïkus classiques de Bashō, Buson, Issa et Shiki. Chacun a des furigana masquables, une traduction phrase par phrase, de l'audio et des questions. On peut aussi coller son propre texte : les mots connus reçoivent leur lecture et leur sens. Quand l'application ne sait pas, elle n'affiche rien, plutôt qu'une lecture inventée.
 
+Les recueils de haïkus ont un poème par ligne, avec le nom du poète et une traduction, et les lectures classiques (蛙 se lit かわず).
+
 ![Un texte de niveau N5 avec furigana, boutons d'écoute et traduction à la demande](/images/kitsugi-lecture.png)
 
+![Un recueil de haïkus au niveau N1, avec furigana, audio et traduction](/images/kitsugi-haiku.png)
+
+![Coller un texte : les mots connus sont soulignés et donnent leur lecture et leur sens](/images/kitsugi-coller.png)
+
+## Dictionnaire, phrases et son
+
+Une page de dictionnaire interroge Jisho.org depuis l'application, avec un cache et un délai entre les requêtes pour ne pas surcharger le service. La fiche d'un mot indique les listes et les leçons où il apparaît et montre des phrases d'exemple : d'abord celles rédigées dans les leçons, puis celles écrites pour le mot, puis celles de Tatoeba, chacune avec sa source.
+
+Partout où du japonais s'affiche, un clic sur un kanji ouvre sa fiche dans une petite fenêtre. Les furigana se masquent, et un bouton lit un mot ou une phrase à voix haute avec la voix du navigateur. Le thème est clair ou sombre, et la barre du haut garde onze entrées pour ne pas défiler sur un ordinateur portable.
+
+## Progression
+
 La progression est calculée à partir de l'historique réel, jamais stockée en double : XP, niveaux et 124 succès, d'une première révision à 365 jours d'étude, d'un premier texte sans faute à un cours terminé. Certains sont ludiques, comme réviser avant 8 h ou après 22 h.
+
+L'accueil montre le prochain kanji dû et votre avancement, et la page Succès regroupe les 124 succès par catégorie. Quelques exemples : une première révision, dix textes sans faute, un mois d'étude, un cours terminé.
+
+![La page Succès : niveau, XP et succès par catégorie](/images/kitsugi-succes.png)
+
+## Genki
 
 Les manuels Genki sont pris en charge pour qui les possède : audio, pages et exercices restent sur la machine et ne sont jamais dans le dépôt.
 

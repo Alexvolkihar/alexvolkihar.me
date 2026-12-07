@@ -26,9 +26,13 @@ In flashcard mode you choose the grade yourself (forgot, hesitated, perfect). In
 
 Vocabulary comes in 145 lists, from N5 to N1: by theme, by estimated level, from video games, and eight lists of phrases of every kind (opinions, formal politeness at work, proverbs, idioms, casual speech, apologies and refusals, phone and messages, formal written style).
 
+![The vocabulary lists: your progress by level from N5 to N1, filters and themes](/images/kitsugi-vocabulaire.png)
+
 Words can be reviewed four ways: flashcard, choosing the meaning, typing the reading, and listening. In listening mode the word is spoken but not written. Typing accepts every valid reading: 日本 can be にほん or にっぽん.
 
 One rule paid off everywhere: the server only sends the answer after the question. In choice and typing modes, neither the reading nor the meaning is in the HTTP response, and grading happens on the server.
+
+![A vocabulary review card: a word to translate with four choices](/images/kitsugi-revision-mots.png)
 
 ## Kanji
 
@@ -38,7 +42,11 @@ Each page gives the meaning in French and English, the readings, an animated str
 
 The database holds 13,108 kanji. All 2,230 kanji with a JLPT level have a story, on top of the 214 radicals. You can also write them from memory, given the meaning and reading: each stroke is checked for order, direction and shape.
 
-## Grammar and reading
+The "draw from memory" page also trains kana and the 214 radicals. You choose how much help you get: none, a few strokes, a faint outline, or a guided stroke by stroke. A light or full grid is available, and a stroke is checked for its order, its direction and its shape.
+
+![Draw from memory: the meaning and readings are given, the canvas stays empty](/images/kitsugi-tracer.png)
+
+## Grammar
 
 The grammar section has 257 lessons in 49 chapters. The first block is Tae Kim's guide, 27 lessons, which I only reformatted. Around it, twelve courses written for the app, each split into chapters that go from the idea to the traps:
 
@@ -52,13 +60,49 @@ The grammar section has 257 lessons in 49 chapters. The first block is Tae Kim's
 
 Each lesson has the same shape: a short explanation, key points, annotated examples with furigana on every kanji, and quick checks placed inside the text. You can bookmark a lesson and attach notes to it. The exercises (several thousand, of every kind: choice, fill in the blank, typed answer in Japanese) belong to a lesson, so a lesson can be practised on its own.
 
+![One of the written lessons: explanation, key points and annotated examples](/images/kitsugi-lecon.png)
+
 Grammar uses the same spaced repetition as the rest. When a practice session draws at least three exercises from a single lesson, its score schedules the lesson: 80% or more counts as a perfect answer, 60% as a hesitant one, less as a failure. A lesson you finished a day ago and never reviewed also comes up. The "to review" list then shows lessons, not just words. Courses and the parts of each lesson fold away, and the app remembers which ones you closed. One page gathers every note and every bookmarked lesson, with search, editing and deletion.
+
+A daily goal tracks how many lessons you want to finish each day, with a streak and the time spent. An "insights" panel lists the lessons that are due for review. On the lesson page you can bookmark it and write notes.
+
+![The notes and bookmarks page: every note, with its lesson, editable and searchable](/images/kitsugi-notes.png)
+
+## Practice and typing
+
+A mixed practice session draws kanji, kana and fill-in-the-blank exercises in a single sitting, and ends with a score. The same engine runs the exercises tied to one grammar lesson or one Genki lesson.
+
+The typing game has two modes, words and sentences. You type the reading, in rōmaji or on a Japanese keyboard, and the app converts it to kana as you go. A hint shows the next key, and you can switch it off. You pick where the words come from: your own words in review first, or the lists of one level, from N5 to N1. Speed is measured in correct keystrokes per minute, from the intervals between keys only, and the server refuses anything above 900 a minute. A session earns points and a personal record, but no review: typing a word that is on screen is not remembering it.
+
+![The typing game at N2: the word, its reading in kana and the next key to press](/images/kitsugi-frappe.png)
+
+## Reading
 
 The reading section has 67 short texts, from N5 to N1: stories, sketches, messages, articles and two collections of classic haiku by Bashō, Buson, Issa and Shiki. Each comes with optional furigana, sentence-by-sentence translation, audio and questions. You can also paste your own text: known words get their reading and meaning. When the app does not know, it shows nothing rather than inventing a reading.
 
+The haiku collections have one poem per line, with the poet's name and a translation, and the classical readings (蛙 is read かわず).
+
 ![An N5 text with furigana, listen buttons and translation on demand](/images/kitsugi-lecture.png)
 
+![A collection of haiku at N1, with furigana, audio and translation](/images/kitsugi-haiku.png)
+
+![Pasting a text: known words are underlined and give their reading and meaning](/images/kitsugi-coller.png)
+
+## Dictionary, sentences and sound
+
+A dictionary page searches Jisho.org from inside the app, with a cache and a delay between requests so as not to hammer the service. A word page lists the lists and lessons where it appears and shows example sentences: first those written in the lessons, then those written for the word, then Tatoeba, each with its source.
+
+Anywhere Japanese appears, a tap on a kanji opens its page in a small window. Furigana can be hidden, and a button reads a word or a sentence aloud with your browser's voice. The theme can be light or dark, and the top bar keeps eleven entries so that it does not scroll on a laptop.
+
+## Progress
+
 Progress is computed from your real history, never stored twice: XP, levels and 124 achievements, from a first review to 365 days of study, from a first perfect text to a finished course. Some are playful, like reviewing before 8 am or after 10 pm.
+
+The home page shows the next kanji due and your progress, and the achievements page groups the 124 achievements by category. A few examples: first review, ten perfect texts, a month of study, a finished course.
+
+![The achievements page: level, XP and achievements by category](/images/kitsugi-succes.png)
+
+## Genki
 
 The Genki textbooks are supported for people who own them: audio, pages and exercises stay on the machine and are never in the repository.
 
