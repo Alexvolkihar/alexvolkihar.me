@@ -18,6 +18,10 @@ description: Kitsugiは、間隔反復、漢字、文法、読解、35のゲー�
 
 個人用のアプリで、画面の言語はフランス語だ。リポジトリは非公開で、試せる公開版はない。
 
+1分で使い方を紹介する（音声なし）。
+
+<video controls muted playsinline preload="metadata" poster="/images/kitsugi-accueil.png" src="/videos/kitsugi-demo.mp4" style="width:100%"></video>
+
 ## 復習する
 
 中心は「今日の復習」だ。期限の来た漢字、次に単語を、SM-2アルゴリズムの予定に沿って出す。正解するたびにカードは先へ延び、間違えると翌日に戻る。新しい単語は一日20語まで。長いリストが翌週の復習を埋めてしまわないようにするためだ。

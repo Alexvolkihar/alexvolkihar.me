@@ -18,6 +18,10 @@ It is called Kitsugi, after 金継ぎ (*kintsugi*), repairing pottery with gold.
 
 It is a personal app, with a French interface. The repository is private and there is no public version to try.
 
+A one-minute tour, no sound:
+
+<video controls muted playsinline preload="metadata" poster="/images/kitsugi-accueil.png" src="/videos/kitsugi-demo.mp4" style="width:100%"></video>
+
 ## Reviewing
 
 Everything revolves around the daily review: due kanji, then due words, scheduled by the SM-2 algorithm. A right answer pushes a card further and further away. A wrong one brings it back the next day. New words are capped at 20 a day, so that a long list does not bury next week's reviews.

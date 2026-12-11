@@ -18,6 +18,10 @@ Elle s'appelle Kitsugi, du 金継ぎ (*kintsugi*), la réparation à l'or. L'int
 
 C'est une application personnelle, en français. Le dépôt est privé et il n'y a pas de version en ligne à essayer.
 
+Une minute de prise en main, sans son :
+
+<video controls muted playsinline preload="metadata" poster="/images/kitsugi-accueil.png" src="/videos/kitsugi-demo.mp4" style="width:100%"></video>
+
 ## Réviser
 
 Tout tourne autour de la révision du jour : les kanjis dus, puis les mots dus, programmés par l'algorithme SM-2. Une bonne réponse repousse la carte de plus en plus loin. Une mauvaise la ramène au lendemain. Les nouveaux mots sont plafonnés à 20 par jour, pour qu'une longue liste n'enterre pas les révisions de la semaine suivante.
