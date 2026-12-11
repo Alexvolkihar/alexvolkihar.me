@@ -18,7 +18,7 @@ description: Kitsugiは、間隔反復、漢字、文法、読解、35のゲー�
 
 個人用のアプリで、画面の言語はフランス語だ。リポジトリは非公開で、試せる公開版はない。
 
-1分で使い方を紹介する（音声なし）。
+3分で全体を紹介する（音声なし）。
 
 <video controls muted playsinline preload="metadata" poster="/images/kitsugi-accueil.png" src="/videos/kitsugi-demo.mp4" style="width:100%"></video>
 
