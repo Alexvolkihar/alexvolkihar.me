@@ -4,155 +4,119 @@ date: 2026-12-07T00:00:00Z
 lang: en
 art: random
 image: /images/kitsugi-accueil.png
-duration: 9min
+duration: 7min
 description: Kitsugi puts spaced repetition, kanji, grammar, reading and thirty-five games into one personal app for learning Japanese. What it does and how it is built.
 ---
 
 > **English Version** | [Version Française](/posts/kitsugi-fr) | [日本語版](/posts/kitsugi-ja)
 
-Kitsugi is an app I built for myself to learn Japanese. It started from a few lines: Tae Kim's grammar guide, kanji and kana exercises, texts to understand, vocabulary lists by level, and a way to collect the words from the texts I studied.
+I wanted an app to learn Japanese, and I described it in a few lines: Tae Kim's grammar guide, kanji and kana exercises, texts to understand, vocabulary lists by level, and a way to collect the words from the texts I studied. It has grown a lot since.
 
-The name comes from 金継ぎ (*kintsugi*), repairing pottery with gold. You glue your knowledge back together, and the cracks are part of the object. The interface is in French.
+It is called Kitsugi, after 金継ぎ (*kintsugi*), repairing pottery with gold. The interface takes the name seriously: cream paper, midnight blue ink, and a crack across each card that mends in gold when the answer is right.
 
-![The Kitsugi home page: kanji to review, new kanji and the ways to study](/images/kitsugi-accueil.png)
+![The home page: how many kanji are waiting to be mended, and where to start](/images/kitsugi-accueil.png)
 
-It is a personal app. The repository is private and there is no public version to try.
+It is a personal app, with a French interface. The repository is private and there is no public version to try.
 
 ## Reviewing
 
-The core is spaced repetition for kanji and vocabulary, brought together in a daily review. It uses the SM-2 algorithm. A new card starts with an ease factor of 2.5. A correct answer moves it up one step: first review the next day, then six days later, then each gap is the previous one multiplied by the ease factor, and never shorter than the previous gap plus one day. The ease factor rises with easy answers and falls with hesitant ones, but never below 1.3. A wrong answer sends the card back to the start with a one-day gap and leaves the ease factor alone.
+Everything revolves around the daily review: due kanji, then due words, scheduled by the SM-2 algorithm. A right answer pushes a card further and further away. A wrong one brings it back the next day. New words are capped at 20 a day, so that a long list does not bury next week's reviews.
 
-In flashcard mode you choose the grade yourself (forgot, hesitated, perfect). In the other modes the grade comes from the answer. Every review is written to a log, in the same transaction as the progress, so the "reviewed today" count and the history only count real reviews. A word that is not due earns nothing, even if you send it twice: the check that it is due is atomic on the server. New words are capped at 20 a day, so a long list cannot bury tomorrow's reviews.
+Words are reviewed in four ways: flip card, pick the meaning, type the reading, and listening, where the word is spoken and never written. Typing accepts every valid reading: 日本 can be にほん or にっぽん.
 
-Vocabulary comes in 145 lists, from N5 to N1: by theme, by estimated level, from video games, and eight lists of phrases of every kind (opinions, formal politeness at work, proverbs, idioms, casual speech, apologies and refusals, phone and messages, formal written style).
+![Reviewing a word: type its reading in hiragana](/images/kitsugi-revision-mots.png)
 
-![The vocabulary lists: your progress by level from N5 to N1, filters and themes](/images/kitsugi-vocabulaire.png)
-
-Words can be reviewed four ways: flashcard, choosing the meaning, typing the reading, and listening. In listening mode the word is spoken but not written. Typing accepts every valid reading: 日本 can be にほん or にっぽん.
-
-One rule paid off everywhere: the server only sends the answer after the question. In choice and typing modes, neither the reading nor the meaning is in the HTTP response, and grading happens on the server.
-
-![A vocabulary review card: a word to translate with four choices](/images/kitsugi-revision-mots.png)
+One rule served me everywhere: the server only sends the answer after the question. In choice or typing mode, neither the reading nor the meaning is in the HTTP response, and marking happens on the server.
 
 ## Kanji
 
-Each page gives the meaning in French and English, the readings, an animated stroke order, words that use the character, example sentences and a mnemonic story built from its components.
+The database holds 13,108 kanji. Each one has its meaning, readings, animated stroke order, words that use it and example sentences. The 2,230 kanji with a JLPT level also have a story to remember them by, built from their components, and so do the 214 radicals.
 
-![The page for 時: meaning, stroke order, the story with the sun and the temple, then the readings](/images/kitsugi-kanji.png)
+![The 時 page: meaning, stroke order and the story with the sun and the temple](/images/kitsugi-kanji.png)
 
-The database holds 13,108 kanji. All 2,230 kanji with a JLPT level have a story, on top of the 214 radicals. You can also write them from memory, given the meaning and reading: each stroke is checked for order, direction and shape.
+You can also draw them from memory, given the meaning and readings. Every stroke is checked for order, direction and shape. Help is adjustable: none, a few strokes, a faint outline or guided tracing.
 
-The "draw from memory" page also trains kana and the 214 radicals. You choose how much help you get: none, a few strokes, a faint outline, or a guided stroke by stroke. A light or full grid is available, and a stroke is checked for its order, its direction and its shape.
+![Drawing from memory: meaning and readings are given, the canvas is empty](/images/kitsugi-tracer.png)
 
-![Draw from memory: the meaning and readings are given, the canvas stays empty](/images/kitsugi-tracer.png)
+## Vocabulary and grammar
 
-## Grammar
+About 4,300 words in 221 lists: by theme, by level, taken from video games, by frequency, plus phrase lists (workplace politeness, proverbs, casual speech, phone calls…).
 
-The grammar section has 257 lessons in 49 chapters. The first block is Tae Kim's guide, 27 lessons, which I only reformatted. Around it, twelve courses written for the app, each split into chapters that go from the idea to the traps:
+![The vocabulary lists, with progress by level](/images/kitsugi-vocabulaire.png)
 
-- **Kana**: hiragana, the sounds to complete (dakuten, small kana), katakana, then foreign words, look-alike characters and fast reading.
-- **Radicals**: what a radical is, the 214 Kangxi radicals in eight lessons, and a review.
-- **Particles**: what a particle does, then place, time, means and limits, linking, listing and asking, limiting and nuancing, and a last chapter on the usual mix-ups (は and が, に and で).
-- **Verbs**: groups and base forms, the て and た forms, negation, potential and passive, causative and causative-passive, conditionals, volitional and imperative.
-- **Numbers and dates**, **counters**, **kanji readings** (principles, phonetic series, sound changes, special readings), **keigo** (polite, honorific, humble, then real situations), **onomatopoeia** (sounds, states and feelings, manga) and **pronunciation** (moras, Tokyo pitch accent, from the sentence to the ear).
-- **JLPT structures**: the patterns that come up in the exam, in six lessons from N3 to N1: decisions and changes, probability, cause and concession, time and conditions, necessity and risk, and the formal written style.
-- **School kanji**: 102 lessons for grades 1 to 6, generated from the database, with ten kanji per lesson.
+Grammar has 257 lessons in 49 chapters. There is Tae Kim's guide, which I only reformatted, and courses written for the app: kana, radicals, particles, verbs, numbers, counters, kanji readings, keigo, JLPT patterns, onomatopoeia and pronunciation.
 
-Each lesson has the same shape: a short explanation, key points, annotated examples with furigana on every kanji, and quick checks placed inside the text. You can bookmark a lesson and attach notes to it. The exercises (several thousand, of every kind: choice, fill in the blank, typed answer in Japanese) belong to a lesson, so a lesson can be practised on its own.
+![A lesson on は, が and を: explanation, table and key points](/images/kitsugi-lecon.png)
 
-![One of the written lessons: explanation, key points and annotated examples](/images/kitsugi-lecon.png)
+A lesson's exercises schedule it into spaced repetition. A lesson you did badly on comes back by itself, just like a word.
 
-Grammar uses the same spaced repetition as the rest. When a practice session draws at least three exercises from a single lesson, its score schedules the lesson: 80% or more counts as a perfect answer, 60% as a hesitant one, less as a failure. A lesson you finished a day ago and never reviewed also comes up. The "to review" list then shows lessons, not just words. Courses and the parts of each lesson fold away, and the app remembers which ones you closed. One page gathers every note and every bookmarked lesson, with search, editing and deletion.
+## Reading and typing
 
-A daily goal tracks how many lessons you want to finish each day, with a streak and the time spent. An "insights" panel lists the lessons that are due for review. On the lesson page you can bookmark it and write notes.
+67 short texts, from N5 to N1, with furigana you can hide, translations, audio and comprehension questions. Among them, haiku by Bashō, Buson, Issa and Shiki.
 
-![The notes and bookmarks page: every note, with its lesson, editable and searchable](/images/kitsugi-notes.png)
+![An N5 text, with its words and questions alongside](/images/kitsugi-lecture.png)
 
-## Practice and typing
+![Haiku by Bashō and Issa, one per line](/images/kitsugi-haiku.png)
 
-A mixed practice session draws kanji, kana and fill-in-the-blank exercises in a single sitting, and ends with a score. The same engine runs the exercises tied to one grammar lesson or one Genki lesson.
+You can paste your own text: known words get their reading and meaning. When the app does not know, it shows nothing rather than a made-up reading.
 
-The typing game has two modes, words and sentences. You type the reading, in rōmaji or on a Japanese keyboard, and the app converts it to kana as you go. A hint shows the next key, and you can switch it off. You pick where the words come from: your own words in review first, or the lists of one level, from N5 to N1. Speed is measured in correct keystrokes per minute, from the intervals between keys only, and the server refuses anything above 900 a minute. A session earns points and a personal record, but no review: typing a word that is on screen is not remembering it.
+![A pasted text: recognised words are underlined](/images/kitsugi-coller.png)
 
-![The typing game at N2: the word, its reading in kana and the next key to press](/images/kitsugi-frappe.png)
+The typing game asks you to type the reading of a word or sentence, in rōmaji or with a Japanese keyboard. Speed is measured from the gaps between keystrokes. It earns points but no review: typing a word that is on screen is not remembering it.
 
-## Reading
-
-The reading section has 67 short texts, from N5 to N1: stories, sketches, messages, articles and two collections of classic haiku by Bashō, Buson, Issa and Shiki. Each comes with optional furigana, sentence-by-sentence translation, audio and questions. You can also paste your own text: known words get their reading and meaning. When the app does not know, it shows nothing rather than inventing a reading.
-
-The haiku collections have one poem per line, with the poet's name and a translation, and the classical readings (蛙 is read かわず).
-
-![An N5 text with furigana, listen buttons and translation on demand](/images/kitsugi-lecture.png)
-
-![A collection of haiku at N1, with furigana, audio and translation](/images/kitsugi-haiku.png)
-
-![Pasting a text: known words are underlined and give their reading and meaning](/images/kitsugi-coller.png)
-
-## Dictionary, sentences and sound
-
-A dictionary page searches Jisho.org from inside the app, with a cache and a delay between requests so as not to hammer the service. A word page lists the lists and lessons where it appears and shows example sentences: first those written in the lessons, then those written for the word, then Tatoeba, each with its source.
-
-Anywhere Japanese appears, a tap on a kanji opens its page in a small window. Furigana can be hidden, and a button reads a word or a sentence aloud with your browser's voice. The theme can be light or dark, and the top bar keeps eleven entries so that it does not scroll on a laptop.
-
-## Progress
-
-Progress is computed from your real history, never stored twice: XP, levels and 124 achievements, from a first review to 365 days of study, from a first perfect text to a finished course. Some are playful, like reviewing before 8 am or after 10 pm.
-
-The home page shows the next kanji due and your progress, and the achievements page groups the 124 achievements by category. A few examples: first review, ten perfect texts, a month of study, a finished course.
-
-![The achievements page: level, XP and achievements by category](/images/kitsugi-succes.png)
-
-## Genki
-
-The Genki textbooks are supported for people who own them: audio, pages and exercises stay on the machine and are never in the repository.
+![The typing game at N2, with the next key as a hint](/images/kitsugi-frappe.png)
 
 ## Thirty-five games
 
-This is the part that grew the most. No game counts as a review: typing a word that is on screen is not remembering it. The games page has a search box, filters by family, a "resume" row and favourites, and each game has a picture taken from the game itself.
+This is the part that overflowed the most. The games page has search, categories and favourites.
 
-![The games page: search, filters by family and a card with a picture for each game](/images/kitsugi-jeux.png)
+![The games page](/images/kitsugi-jeux.png)
 
-**Around kanji.** One puzzle slides components that only fuse the right way round: 日 to the left of 月 makes 明. The kanji workshop applies the same rule to a tiny factory, where the welder assembles according to the side each part arrives from. Every level is checked by a solver or by a solution replayed in the tests.
+Some work on kanji. In *Mend the pieces*, components slide and only weld the right way round: 日 to the left of 月 makes 明. The *kanji workshop* applies the same rule to a small factory.
 
-![The kanji workshop: 日 arrives from the left, 月 from the right, and 明 comes out of the welder](/images/kitsugi-atelier.png)
+![The kanji workshop: 日 comes in from the left, 月 from the right, 明 leaves the welder](/images/kitsugi-atelier.png)
 
-**Long adventures.** Seven games with saves, each about a genre rather than a single mechanic. You befriend word spirits and make them battle. You run a mountain farm, with seasons, fishing and a mine. You light up a hot-spring town and learn who deserves which level of politeness. You keep a shop by day and dive into its cellars at night. You learn words by photographing a neighbourhood in 3D, you fly a paper crane through a sleeping wind, or you travel from Hakodate to Kagoshima while the interface turns Japanese, word by word, as you learn to use them.
+Others are full games with saves: a mountain farm with its seasons, a journey from Hakodate to Kagoshima where the interface turns into Japanese word by word, a village where the politeness level you choose matters, a 3D world of blocks.
 
-![A terraced mountain farm in spring: fields, a stone wall, a water wheel and the tool bar](/images/kitsugi-ferme.png)
+![The terraced farm in spring](/images/kitsugi-ferme.png)
 
-![The journey game in Hakodate under snow, with Japanese signs and a villager who has a request](/images/kitsugi-voyage.png)
+![The journey, in snowy Hakodate](/images/kitsugi-voyage.png)
 
-**Worlds.** The river village is an isometric village life where you farm, fish and talk to people with the right counters and the right level of politeness. The block garden is a 3D world to explore and build, on a WebGL2 engine written for it. Whatever you aim at has its Japanese name.
+![The river village](/images/kitsugi-village.png)
 
-![The river village in spring: thatched houses, the field, cherry trees and villagers](/images/kitsugi-village.png)
+![The block garden](/images/kitsugi-blocs.png)
 
-![The block garden: two stalls, torii gates and lanterns in a world of cubes](/images/kitsugi-blocs.png)
+![Kyoto as a model](/images/kitsugi-kyoto.png)
 
-**The rest.** A 3D action RPG, a pixel-art platformer, a railway management game, a ten-day convenience store training, a mystery in Edo where your politeness changes the answers, paper-theatre folk tales, a karuta of the hundred poets, a model of Kyoto.
+![The valley line, a railway game](/images/kitsugi-train.png)
 
-![The model of Kyoto: mountains, rivers and thirty-five places to touch](/images/kitsugi-kyoto.png)
+Drawings and sounds are generated by code.
 
-![The railway game: a map with rivers and villages where you lay track](/images/kitsugi-train.png)
+## Progress
 
-Art and sound are produced by code.
+XP, levels and 124 achievements are recomputed from the real history and never stored twice. A counter cannot tell a different story from the reviews you actually did.
+
+![The achievements page](/images/kitsugi-succes.png)
+
+If you own the Genki textbooks, the app also follows their lessons. The files stay on your machine and are never in the repository.
 
 ## Under the hood
 
-- **Front end**: Vue 3, Vite, Pinia, plain CSS with variables, three.js for the 3D scenes.
-- **Back end**: NestJS, Prisma and PostgreSQL.
-- **Shared types** between the two, in an npm monorepo.
-- **Tests**: about 770 unit tests on the server, 1,100 on the front end, functional tests against a real database and journeys in a real browser. All of it runs on every push.
-- **Weight**: every page loads on demand, and so do the 3D engines and the chart on the home page. The code needed to open the app went from 602 KB to 191 KB.
+- **Front end**: Vue 3, Vite, Pinia, native CSS with variables, three.js for 3D.
+- **Back end**: NestJS, Prisma, PostgreSQL, with shared types in an npm monorepo.
+- **Tests**: 784 unit tests on the server, 1,258 on the front end, functional tests against a real database and browser journeys.
 
-Game rules are pure computation, kept apart from drawing. That is what makes it possible to prove a level can be solved without opening a browser. It also made a round of performance work simple: a game that is paused or off screen stops drawing, a 3D scene releases its graphics context when you leave, and sound stops when the tab is hidden.
+After the visual redesign I measured every screen on a slow simulated phone. Two surprises. A 1.4 MB Japanese font was downloaded on every page, even without a single kanji: the login page took 8 seconds to show, against 1.2 after the fix. And the kanji list drew all 13,108 tiles at once: 24 seconds. It now shows 500, with a button for more, and appears in 2.
 
-My favourite example comes from karuta. The hundred poems were typed without a reference file. In karuta each poem has a *kimariji*, the shortest opening that tells it apart from the other 99, and the distribution of their lengths is known: 7, 42, 37, 6, 2 and 6. A test recomputes it from the texts. It failed at first, because of a forgotten pronunciation rule: 逢ふ is read おう. The check only covers the openings, but it checks them far better than a quick reread.
+Game rules are pure computation, separate from drawing. That makes it possible to prove a level can be solved without opening a browser.
+
+My favourite example comes from karuta. I had typed the hundred poems with no reference file. In karuta, each poem has a 決まり字, the shortest opening that tells it apart from the other 99, and the spread of their lengths is known: 7, 42, 37, 6, 2 and 6. A test recomputes it from the texts. It failed at first, because of a forgotten pronunciation rule: 逢ふ reads おう. This check only covers the openings, but it verifies them far better than a quick reread.
 
 ## Sources
 
 - [Tae Kim's](https://guidetojapanese.org) grammar guide, CC BY-NC-SA.
 - [KanjiVG](https://kanjivg.tagaini.net) strokes by Ulrich Apel, CC BY-SA 3.0.
-- [KANJIDIC2](https://www.edrdg.org/wiki/index.php/KANJIDIC_Project) and [JMdict](https://www.edrdg.org/jmdict/j_jmdict.html) from the EDRDG, CC BY-SA.
+- [KANJIDIC2](https://www.edrdg.org/wiki/index.php/KANJIDIC_Project) and [JMdict](https://www.edrdg.org/jmdict/j_jmdict.html) from EDRDG, CC BY-SA.
 - Kanji data: [kanji-data](https://github.com/davidluzgouveia/kanji-data).
 - Example sentences from [Tatoeba](https://tatoeba.org), CC BY 2.0 FR.
 - The Genki textbooks belong to The Japan Times and are not distributed.
